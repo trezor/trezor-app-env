@@ -1,0 +1,110 @@
+cargo-features = ["panic-immediate-abort"]
+
+# A minimal modular app to start a new app from. It serves a fictional coin
+# with two requests, get-address and sign-message, so every piece a real app
+# needs is present once: the manifest, protobufs, wire dispatch, key
+# derivation, UI, translations and device tests.
+
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2024"
+
+# The app manifest Core reads before it runs the app.
+[package.metadata.trezor]
+# Reverse-DNS id, unique among apps.
+id = "{{ app_id }}"
+# Shown to the person, e.g. when the app is loaded.
+name = "{{ app_name | replace: '\', '\\' | replace: '"', '\"' }}"
+vendor = "{{ app_vendor | replace: '\', '\\' | replace: '"', '\"' }}"
+stack-size = 16384
+heap-size = 32768
+# Bytes of IPC inbox Core allocates out of the heap above and registers
+# at launch. Must be a multiple of 8, at most 64 KiB, and no larger than
+# heap-size. Omit or set 0 to take the SDK default, which only covers
+# fixed API replies -- this app also receives host wire messages.
+ipc-buffer-size = 8192
+app-ring = 2
+# The curves the app may derive keys on; any other request is refused by Core.
+curves = ["secp256k1"]
+# The BIP-32 paths the app may use. Core refuses every other path with
+# "Forbidden key path". The fictional coin lives on the testnet coin type
+# (SLIP-44 1).
+paths = [
+    # BIP-44 for basic (legacy) Bitcoin accounts, and widely used for other currencies:
+    # https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki
+    "m/44'/1'/account'/change/address_index/**",
+]
+
+[[bin]]
+name = "{{project-name}}"
+test = false
+required-features = ["standalone"]
+
+[dependencies]
+trezor-app-sdk = { version = "0.1.0", default-features = false, features = ["app"] }
+prost = { version = "0.14.1", default-features = false, features = ["derive"] }
+
+[build-dependencies]
+anyhow = "1.0.71"
+trezor-app-build = "0.1.0"
+
+[profile.debug-fw]
+inherits = "dev"
+split-debuginfo = "off"
+debug = 2
+strip = "none"
+panic = "abort"
+
+[profile.release-fw]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+split-debuginfo = "off"
+debug = 0
+debug-assertions = false
+overflow-checks = false
+incremental = false
+panic = "immediate-abort"
+
+[profile.test]
+split-debuginfo = "off"
+debug = 2
+
+[features]
+default = ["standalone"]
+# The binary's runtime hooks; `app-tool` enables this.
+standalone = ["trezor-app-sdk/app_runtime", "trezor-app-sdk/nightly"]
+
+# --------------------------------------------------------------------------
+# Model features
+# --------------------------------------------------------------------------
+model_t3t1 = []
+model_t3w1 = []
+
+# --------------------------------------------------------------------------
+# Language features: one per file in `translations/`
+# --------------------------------------------------------------------------
+lang_en = []
+lang_cs = []
+
+# --------------------------------------------------------------------------
+# Log level features
+# --------------------------------------------------------------------------
+log_level_error = ['trezor-app-sdk/log_level_error']
+log_level_warn = ['trezor-app-sdk/log_level_warn']
+log_level_info = ['trezor-app-sdk/log_level_info']
+log_level_debug = ['trezor-app-sdk/log_level_debug']
+
+# --------------------------------------------------------------------------
+# Selectable features
+# --------------------------------------------------------------------------
+emulator = []
+test = ["dev_keys", 'trezor-app-sdk/test', 'trezor-app-sdk/log_level_debug']
+debug = ['trezor-app-sdk/debug']
+
+# --------------------------------------------------------------------------
+# Automatically derived features (do not enable from outside)
+# --------------------------------------------------------------------------
+dev_keys = []

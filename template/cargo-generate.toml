@@ -1,0 +1,33 @@
+[template]
+include = [
+    "Cargo.toml",
+    "flake.nix",
+    ".cargo/config.toml",
+    ".gitignore.liquid",
+    "pyproject.toml",
+    "README.md",
+    "src/main.rs",
+    "src/common.rs",
+    "src/lib.rs",
+    "src/proto.rs",
+    "src/get_address.rs",
+    "src/sign_message.rs",
+    "src/translations.rs",
+    "protob/app.proto",
+    "protob/messages.proto",
+    "translations/en.json",
+    "translations/cs.json",
+    "tests/app.py",
+]
+
+[placeholders.app_id]
+type = "string"
+prompt = "Application ID (e.g. my-app.example.com)"
+
+[placeholders.app_name]
+type = "string"
+prompt = "Application display name"
+
+[placeholders.app_vendor]
+type = "string"
+prompt = "Application vendor"

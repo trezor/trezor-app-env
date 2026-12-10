@@ -1,0 +1,34 @@
+syntax = "proto2";
+package hw.trezor.common;
+
+/**
+ * Response: Failure of the previous request
+ * @end
+ */
+message Failure {
+    optional FailureType code = 1;  // computer-readable definition of the error state
+    optional string message = 2;    // human-readable message of the error state
+    enum FailureType {
+        UnexpectedMessage = 1;
+        ButtonExpected = 2;
+        DataError = 3;
+        ActionCancelled = 4;
+        PinExpected = 5;
+        PinCancelled = 6;
+        PinInvalid = 7;
+        InvalidSignature = 8;
+        ProcessError = 9;
+        NotEnoughFunds = 10;
+        NotInitialized = 11;
+        PinMismatch = 12;
+        WipeCodeMismatch = 13;
+        InvalidSession = 14;
+        Busy = 15;
+        ThpUnallocatedSession = 16;
+        InvalidProtocol = 17;
+        reserved 18;
+        InProgress = 19;
+        AppError = 20;
+        FirmwareError = 99;
+    }
+}
