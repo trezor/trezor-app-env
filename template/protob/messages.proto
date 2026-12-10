@@ -1,0 +1,16 @@
+syntax = "proto2";
+package hw.trezor.messages;
+
+/**
+ * Mapping between the app's wire identifier (uint) and a protobuf message.
+ *
+ * The ids are local to the app: the host wraps every request in an
+ * `ExtAppMessage` carrying one of them, and the app answers with another.
+ */
+enum MessageType {
+    MessageType_{{ project-name | pascal_case }}GetAddress = 0;
+    MessageType_{{ project-name | pascal_case }}Address = 1;
+    MessageType_{{ project-name | pascal_case }}SignMessage = 2;
+    MessageType_{{ project-name | pascal_case }}MessageSignature = 3;
+    MessageType_Failure = 4;
+}
