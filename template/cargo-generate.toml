@@ -3,7 +3,6 @@ include = [
     "Cargo.toml",
     "flake.nix",
     ".cargo/config.toml",
-    ".gitignore.liquid",
     "pyproject.toml",
     "README.md",
     "src/main.rs",
