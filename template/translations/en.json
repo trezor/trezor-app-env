@@ -1,0 +1,13 @@
+{
+  "header": {
+    "language": "en-US",
+    "version": "2.13.3.0"
+  },
+  "translations": {
+    "address_details__derivation_path": "Derivation path",
+    "{{crate_name}}__message": "Message",
+    "{{crate_name}}__message_signed": "Message signed.",
+    "{{crate_name}}__sign_message": "Sign message",
+    "words__account": "Account"
+  }
+}

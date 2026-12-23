@@ -1,0 +1,42 @@
+syntax = "proto2";
+package hw.trezor.{{crate_name}};
+
+/**
+ * Request: Ask device for the address corresponding to address_n path
+ * @start
+ * @next {{ project-name | pascal_case }}Address
+ * @next Failure
+ */
+message {{ project-name | pascal_case }}GetAddress {
+    repeated uint32 address_n = 1;   // BIP-32 path to derive the key from master node
+    optional bool show_display = 2;  // Optionally show on display before sending the result
+}
+
+/**
+ * Response: Contains the address derived from device private seed
+ * @end
+ */
+message {{ project-name | pascal_case }}Address {
+    required string address = 1;  // The compressed public key, hex encoded
+    optional bytes mac = 2;       // Address authentication code
+}
+
+/**
+ * Request: Ask device to sign a message with the key at address_n path
+ * @start
+ * @next {{ project-name | pascal_case }}MessageSignature
+ * @next Failure
+ */
+message {{ project-name | pascal_case }}SignMessage {
+    repeated uint32 address_n = 1;  // BIP-32 path to derive the key from master node
+    required bytes message = 2;     // The UTF-8 message to sign
+}
+
+/**
+ * Response: The signature of the message
+ * @end
+ */
+message {{ project-name | pascal_case }}MessageSignature {
+    required bytes signature = 1;  // 64-byte r || s ECDSA signature of SHA-256 of the message
+    required string address = 2;   // The address of the signing key
+}

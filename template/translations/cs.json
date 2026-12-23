@@ -1,0 +1,13 @@
+{
+  "header": {
+    "language": "cs-CZ",
+    "version": "2.13.3.0"
+  },
+  "translations": {
+    "address_details__derivation_path": "Derivační cesta",
+    "{{crate_name}}__message": "Zpráva",
+    "{{crate_name}}__message_signed": "Zpráva podepsána.",
+    "{{crate_name}}__sign_message": "Podepsat zprávu",
+    "words__account": "Účet"
+  }
+}
